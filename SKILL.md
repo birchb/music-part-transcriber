@@ -1,0 +1,28 @@
+---
+name: music-part-to-musicxml
+description: Transcribe instrumental-part PDFs into editable MusicXML through directly authored LilyPond, with source proofreading and converter validation. Use for complete parts or specified measures; PDF page extraction alone is outside this workflow.
+---
+
+# Music Part PDF → LilyPond → MusicXML
+
+Produce source-faithful, editable musical data. Start with supplied PDFs, whether image-based, vector-based, or mixed. Print layout is secondary unless requested. This skill guides an agent with visual PDF-reading capability; it is not automatic optical music recognition.
+
+## Start with a representative passage
+
+Read [setup.md](references/setup.md) for the current platform and run `scripts/doctor.py`. Read [workflow.md](references/workflow.md) for PDF inspection, transcription and continuation records. Preserve the original PDF and record page/printed-measure correspondence, instrument, written key, meter, and transposition.
+
+Choose a short passage containing the source's hardest notation. Transcribe directly into LilyPond, compile, visually compare against the PDF, export with the bundled adapter, and check the MusicXML. Resolve converter limitations before scaling to a complete part. If the source remains ambiguous after enlargement, log the exact location and seek the user's reading; use explicit placeholders in a labelled draft rather than silently inventing notes or rests.
+
+## Transcribe and proof
+
+Use explicit octaves (`\fixed c'` is convenient), explicit bar checks at system boundaries, and source-page chunks for longer parts. Encode written saxophone/clarinet/etc. notes with their sounding transposition; distinguish transposition from an ottava sign. Read [verification.md](references/verification.md) when proofreading or diagnosing disagreements.
+
+For every requested measure, compare pitches and octaves, key and accidental scope, durations/rests, tuplets, grace notes, ties versus slurs, articulations, dynamics and navigation against the original. A bar that compiles can contain the wrong rhythm. Separate initial transcription from the source-proof pass. Use local staff lines when scans curve; machine notehead labels and text-oriented dewarping are fallible aids.
+
+Fix musical readings in the LilyPond source and regenerate XML. Preserve logs when unsupported converter constructs appear; correct or replace the conversion path rather than discarding musical content. Run the synthetic smoke test after changing the adapter. Read [musicxml-acceptance.md](references/musicxml-acceptance.md) before application acceptance or span-number repair.
+
+## Deliver
+
+Deliver the requested MusicXML, editable LilyPond, and a concise verification record. Include working engraving PDFs when useful, without implying print readiness. Report separately: scope transcribed, source visual proof, mechanical export checks, target-application import, and unresolved readings. Mechanical checks are not independent musical acceptance. Keep any partial result clearly labelled. Record a resumable checkpoint for unfinished work; scheduling requires an available scheduler and a user request.
+
+Use [support.md](references/support.md) for tested-platform claims and [converter.md](references/converter.md) for attribution, supported evidence and limitations. A conductor can use the same procedure manually; other agents need visual source-reading and local file/tool access. Publish/share repository contents only within the user's authorized scope.
