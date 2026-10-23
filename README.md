@@ -4,7 +4,7 @@
 
 This is not a PDF-to-MusicXML recognition engine. Musical proofreading remains essential. Compact LilyPond reduces generated markup, but no total-token saving is established once reading and correction are included.
 
-Start with [setup](references/setup.md), then [SKILL.md](SKILL.md). The entire repository folder is the skill: install/copy it as `music-part-transcriber` in your agent's skills directory, or ask an agent to read SKILL.md at this location. It is intentionally not installed globally by this draft.
+For agent installation and runnable tools, start with [INSTALL.md](INSTALL.md), then [SKILL.md](SKILL.md). See [setup](references/setup.md) for platform dependencies. The entire repository folder is the skill: install/copy it as `music-part-transcriber` in your agent's skills directory, or ask an agent to read SKILL.md at this location. It is intentionally not installed globally by this draft.
 
 ## Choose a deliverable
 

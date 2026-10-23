@@ -12,3 +12,7 @@ These checks do not establish musical accuracy for a publisher part, visual roun
 ## Output-choice revision — 2026-10-23
 
 Renamed to Music Part Transcriber and documented LilyPond-only, MusicXML, MuseScore and all-three branches. MuseScore commands are based on the official handbook; no new native conversion or desktop acceptance test was run for this documentation update. Existing CI remains scoped to LilyPond/MusicXML.
+
+## Agent installation guide — 2026-10-23
+
+Added INSTALL.md with local/GitHub source handling, payload copying, final-location virtual environment setup, macOS/PowerShell execution commands and readiness criteria. Tested a payload copied into a temporary path containing spaces, excluding the development environment and Git metadata. From outside that payload directory, doctor and the 24-measure smoke test passed using the existing macOS environment interpreter/dependencies. This verifies relocated script/resource discovery; it is not a clean-machine dependency installation, automatic skill-discovery test, Windows test or MuseScore acceptance. Skill structure and local Markdown links also passed.

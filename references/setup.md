@@ -1,5 +1,7 @@
 # Setup
 
+For installation and commands an agent can run from any project directory, start with [INSTALL.md](../INSTALL.md).
+
 Use standard Python 3.12 or later and LilyPond **2.26.0** for the baseline. LilyPond's bundled Python is not the project interpreter. Downloads: [Python](https://www.python.org/downloads/) and [LilyPond](https://lilypond.org/download.html). Installers/archive layouts vary; set the actual executable path if it is not on PATH. Installing Python packages does not install LilyPond.
 
 ## macOS

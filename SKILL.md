@@ -13,7 +13,7 @@ Honor the requested format. If unspecified, ask once: “Which files would you l
 
 ## Start with a representative passage
 
-Read [setup.md](references/setup.md) for the current platform and run `scripts/doctor.py`. Read [workflow.md](references/workflow.md) for PDF inspection, transcription and continuation records. Preserve the original PDF and record page/printed-measure correspondence, instrument, written key, meter, and transposition.
+If the runtime is missing or scripts cannot run, follow [INSTALL.md](INSTALL.md) to prepare it. Resolve script paths from this skill folder and invoke them with its environment Python, using absolute project paths; keep project data outside the installation. Read [setup.md](references/setup.md) for the current platform and run `scripts/doctor.py`. Read [workflow.md](references/workflow.md) for PDF inspection, transcription and continuation records. Preserve the original PDF and record page/printed-measure correspondence, instrument, written key, meter, and transposition.
 
 Choose a short passage containing the source's hardest notation. Transcribe directly into LilyPond, compile, visually compare against the PDF, then test the requested output route. For MusicXML, export with the bundled adapter and validate it; for MuseScore, also save and reopen native format. Resolve limitations in that route before scaling to a complete part. If the source remains ambiguous after enlargement, log the exact location and seek the user's reading; use explicit placeholders in a labelled draft rather than silently inventing notes or rests.
 
