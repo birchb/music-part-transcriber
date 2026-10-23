@@ -5,6 +5,7 @@ import os, sys, unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'vendor')]
 from verify_xml import verify
+from smoke_test import importer_command
 from ly_to_musicxml.lilypond import resolve_lilypond_binary, _resolve_xml_export_path, LilyPondError
 
 class PortableChecks(unittest.TestCase):
@@ -15,6 +16,16 @@ class PortableChecks(unittest.TestCase):
             with patch.dict(os.environ,{'LY_TO_MUSICXML_LILYPOND_BIN':str(binary),'LY_TO_MUSICXML_XML_EXPORT':str(helper)}):
                 self.assertEqual(resolve_lilypond_binary(),binary.resolve())
                 self.assertEqual(_resolve_xml_export_path(Path(tmp)),helper.resolve())
+    def test_windows_importer_uses_paired_python_without_path_change(self):
+        with TemporaryDirectory(prefix='windows tool spaces ') as tmp:
+            folder=Path(tmp)
+            for name in ('lilypond.exe','python.exe','musicxml2ly.py'):
+                (folder/name).touch()
+            original=os.environ.get('PATH')
+            self.assertEqual(importer_command(folder/'lilypond.exe'),
+                             [str(folder/'python.exe'),str(folder/'musicxml2ly.py')])
+            self.assertEqual(os.environ.get('PATH'),original)
+
     def test_missing_explicit_helper_fails(self):
         with patch.dict(os.environ,{'LY_TO_MUSICXML_XML_EXPORT':'does-not-exist.ily'}):
             with self.assertRaises(LilyPondError):_resolve_xml_export_path(Path.cwd())

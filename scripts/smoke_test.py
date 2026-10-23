@@ -26,6 +26,19 @@ def events(node, grace=False):
     for child in node.findall('elements/music'):result+=events(child,grace)
     return result
 
+def importer_command(binary):
+    # Prefer tools shipped with the selected compiler, keeping its resources paired.
+    for name in ('musicxml2ly', 'musicxml2ly.exe'):
+        candidate=binary.parent/name
+        if candidate.is_file(): return [str(candidate)]
+    script=binary.parent/'musicxml2ly.py'
+    bundled_python=binary.parent/'python.exe'
+    if script.is_file() and bundled_python.is_file():
+        return [str(bundled_python),str(script)]
+    fallback=shutil.which('musicxml2ly')
+    if fallback: return [fallback]
+    raise RuntimeError('musicxml2ly unavailable for round-trip test')
+
 def main():
     binary=resolve_lilypond_binary()
     with tempfile.TemporaryDirectory(prefix='music skill spaces ') as tmp:
@@ -53,12 +66,8 @@ def main():
         assert root.find('.//accidental') is not None
         assert all(1<=int(s.get('number'))<=16 for s in root.findall('.//slur'))
         assert root.findall('part/measure')[-1].findtext('barline/bar-style')=='light-heavy'
-        importer=shutil.which('musicxml2ly')
-        if not importer:
-            names=['musicxml2ly','musicxml2ly.exe']
-            importer=next((str(binary.parent/n) for n in names if (binary.parent/n).is_file()),None)
-        if not importer: raise RuntimeError('musicxml2ly unavailable for round-trip test')
-        subprocess.run([importer,'-o',str(d/'roundtrip.ly'),str(xml)],check=True,capture_output=True)
+        importer=importer_command(binary)
+        subprocess.run([*importer,'-o',str(d/'roundtrip.ly'),str(xml)],check=True,capture_output=True)
         subprocess.run([str(binary),'-o',str(d/'roundtrip'),str(d/'roundtrip.ly')],check=True,capture_output=True)
         print(report);print('Compiler events, markings, space-containing paths, and round-trip compilation: PASS')
 if __name__=='__main__':main()
