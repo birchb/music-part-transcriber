@@ -6,6 +6,28 @@ This is not a PDF-to-MusicXML recognition engine. Musical proofreading remains e
 
 For agent installation and runnable tools, start with [INSTALL.md](INSTALL.md), then [SKILL.md](SKILL.md). See [setup](references/setup.md) for platform dependencies. The entire repository folder is the skill: install/copy it as `music-part-transcriber` in your agent's skills directory, or ask an agent to read SKILL.md at this location. It is intentionally not installed globally by this draft.
 
+## Ask your agent
+
+For first-time setup, give an agent with local file and command access this prompt, replacing SOURCE with this folder or a real published repository URL:
+
+> Install Music Part Transcriber from SOURCE. Follow INSTALL.md, check for existing dependencies, and get its scripts running. If an application is missing, offer to install it for me or give me manual instructions. Run the readiness checks and report any remaining setup steps.
+
+After setup, attach the PDF or provide its local path and ask:
+
+> Use $music-part-transcriber to transcribe this part into MuseScore format. Start with a representative passage, then complete and proof the requested part. Keep the LilyPond source and report any uncertain readings.
+
+Substitute MusicXML, LilyPond, all three, or specific pages/measures as needed. In hosts without `$skill-name` invocation, ask the agent to read the installed SKILL.md by path.
+
+The agent inspects the PDF, reads the notation, writes LilyPond, compiles and proofs it, then creates and checks your chosen outputs. It asks about ambiguous music and an unspecified output format. PDF-to-music transcription is not performed by the helper scripts alone.
+
+## Software and permissions
+
+You need a local agent capable of viewing PDF pages and running commands, standard Python 3.12+, and LilyPond 2.26.0. MuseScore Studio is needed only for `.mscz` output. The agent can install the Python libraries in an isolated environment and offer to install missing applications; you can choose manual installation instead. Existing working installations are reused. A chat with no local tools cannot run this workflow by itself.
+
+**No LaTeX installation is required.** No MacTeX, BasicTeX, MiKTeX or TeX Live is needed for this workflow. Official LilyPond binaries compile `.ly` files directly into PDFs; see the [LilyPond command-line setup](https://lilypond.org/doc/v2.26/Documentation/learning/command-line-setup). This workflow uses neither `lilypond-book` nor a LaTeX document build. No Ollama setup or API key is required by these scripts.
+
+Your agent may need your host's approval to download software/packages, write to an installation folder, access the supplied PDFs and project folder, or launch LilyPond/MuseScore. OS security prompts may require your action. The setup reports these needs rather than requesting blanket permissions or bypassing security settings. Installing the skill folder alone does not install its dependencies.
+
 ## Choose a deliverable
 
 Ask for **LilyPond (.ly)**, **MusicXML (.musicxml)**, **MuseScore (.mscz)**, or **all three**. If you have not specified a format, the agent asks. Editable LilyPond remains the working source; LilyPond-only work skips the interchange conversion. MuseScore Studio is an optional dependency for native output. See [output routes and acceptance](references/outputs.md).

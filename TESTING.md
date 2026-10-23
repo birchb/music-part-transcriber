@@ -16,3 +16,7 @@ Renamed to Music Part Transcriber and documented LilyPond-only, MusicXML, MuseSc
 ## Agent installation guide — 2026-10-23
 
 Added INSTALL.md with local/GitHub source handling, payload copying, final-location virtual environment setup, macOS/PowerShell execution commands and readiness criteria. Tested a payload copied into a temporary path containing spaces, excluding the development environment and Git metadata. From outside that payload directory, doctor and the 24-measure smoke test passed using the existing macOS environment interpreter/dependencies. This verifies relocated script/resource discovery; it is not a clean-machine dependency installation, automatic skill-discovery test, Windows test or MuseScore acceptance. Skill structure and local Markdown links also passed.
+
+## User onboarding revision — 2026-10-23
+
+README now includes setup/use prompts, the agent's responsibilities, dependency and permission expectations, and the absence of a LaTeX requirement. INSTALL.md detects dependencies first and offers agent-managed versus manual installation when no preference is already authorized. These are instructions, not a tested desktop installer; no application was installed for this revision.

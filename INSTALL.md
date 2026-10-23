@@ -32,6 +32,20 @@ shutil.copytree(source, destination, ignore=shutil.ignore_patterns(
 print(destination.resolve())
 ```
 
+## Dependency choices before installation
+
+Inspect PATH, explicit application paths and standard installation locations for Python, LilyPond and (only for native output) MuseScore. Check usable versions before proposing changes. Reuse working dependencies. If the baseline version differs, explain the mismatch and offer a separate 2.26.0 installation instead of replacing the user's existing LilyPond.
+
+If LilyPond is absent and the user has not already chosen automatic installation, ask:
+
+> LilyPond is not installed. Would you like me to download and set up the official LilyPond 2.26.0 release for this computer, or would you prefer instructions to install it yourself?
+
+Offer the same choice for a missing standard Python or requested MuseScore. Bundle missing-dependency choices into one concise question when practical. If the user already authorized dependency installation, proceed within that scope without asking again. A manual-install choice leaves the dependent readiness check pending until the application is available; continue useful independent setup.
+
+For agent-managed LilyPond setup, select the official archive for the OS and CPU, preserve the complete extracted package, choose a user-writable stable application folder where possible, and record the real executable path. Prefer setting the per-process binary variable over changing global PATH. Use normal installers for applications that need them. Follow host approval rules for downloads, writes and execution, and hand OS security or administrator prompts to the user when required. Never disable OS protections to finish setup. The CI download helper is not a desktop installer.
+
+No TeX/LaTeX distribution is required: this skill runs prebuilt LilyPond directly, not a LaTeX document toolchain. Do not install a TeX distribution as a prerequisite. See [official LilyPond setup](https://lilypond.org/doc/v2.26/Documentation/learning/command-line-setup).
+
 ## 2. Create the runtime at its final location
 
 Set `SkillRoot`/`SKILL_ROOT` to the actual installed folder; examples below use the Codex user location. Use an existing compatible standard Python, or install Python 3.12+ through the operating system's normal installer. Use the agent host's approval mechanism if installation or network access requires it. Run these commands rather than merely showing them to the user when execution is authorized.
