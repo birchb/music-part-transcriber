@@ -19,5 +19,6 @@ def main():
         with tarfile.open(archive) as t:t.extractall(dest,filter='data')
     binary=next(dest.rglob('lilypond.exe' if system=='Windows' else 'lilypond'))
     with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as f:f.write('LY_TO_MUSICXML_LILYPOND_BIN='+str(binary.resolve())+'\n')
-    with open(os.environ['GITHUB_PATH'],'a',encoding='utf-8') as f:f.write(str(binary.resolve().parent)+'\n')
+    # Keep bundled Python out of PATH: it would shadow setup-python on Windows.
+    # The converter and smoke test find LilyPond/tools via the explicit binary path.
 if __name__=='__main__':main()
