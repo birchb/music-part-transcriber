@@ -4,6 +4,8 @@
 
 This is not a PDF-to-MusicXML recognition engine. Musical proofreading remains essential. Compact LilyPond reduces generated markup, but no total-token saving is established once reading and correction are included.
 
+Private pilot repository: [birchb/music-part-transcriber](https://github.com/birchb/music-part-transcriber). Start the remote Windows test with [WINDOWS-PILOT.md](WINDOWS-PILOT.md).
+
 For agent installation and runnable tools, start with [INSTALL.md](INSTALL.md), then [SKILL.md](SKILL.md). See [setup](references/setup.md) for platform dependencies. The entire repository folder is the skill: install/copy it as `music-part-transcriber` in your agent's skills directory, or ask an agent to read SKILL.md at this location. It is intentionally not installed globally by this draft.
 
 ## Ask your agent
@@ -47,6 +49,6 @@ Use `python scripts/convert.py input.ly -o output.musicxml`. Commands use the se
 
 The bundled example is newly authored synthetic test notation, not publisher music. Run the smoke test to generate its PDF and MusicXML. Publisher PDFs, Nagao transcriptions, personal paths, virtual environments, and generated working artifacts are excluded.
 
-GitHub Actions is configured for macOS and Windows unit tests and a LilyPond 2.26.0 integration smoke test. **No hosted run has occurred while this repository remains local.** Windows installation usability and notation-application acceptance still require a volunteer's test. See [support status](references/support.md).
+GitHub Actions is configured for macOS and Windows unit tests and a LilyPond 2.26.0 integration smoke test. Hosted test results must be checked in the repository’s Actions tab; configuration alone is not a pass. Windows installation usability and notation-application acceptance still require a volunteer's test. See [support status](references/support.md).
 
 The adapter derives from MIT-licensed ly-to-musicxml 0.1.1, with attribution retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). python-ly is installed separately under its own GPL license. The draft's new material has no public distribution license selected yet; choose one before public release. Creating this local draft does not publish it.

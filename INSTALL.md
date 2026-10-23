@@ -8,7 +8,7 @@ Installing skill instructions and preparing executable tools are separate steps.
 
 ## 1. Put the complete skill in a stable folder
 
-Use a local source folder now. No GitHub repository has been published yet; substitute a real user-supplied URL after publication. For GitHub sources, use the host's skill installer when available, or clone/download the selected revision into a temporary staging folder. Retain the source revision in the installation report.
+Use a local source folder now. The private pilot repository is https://github.com/birchb/music-part-transcriber. Access requires an authorized GitHub account; use existing authenticated Git/CLI access or ask the user to sign in, without requesting credentials in chat. For GitHub sources, use the host's skill installer when available, or clone/download the selected revision into a temporary staging folder. Retain the source revision in the installation report.
 
 Copy the complete skill payload: SKILL.md, agents/, scripts/, vendor/, references/, examples/, requirements.txt, license notices and licenses/. Keep INSTALL.md and README.md too. Exclude .git/, .venv/, __pycache__/, work/, build/ and generated artifacts. **Create the environment after copying**, because virtual environments are not portable between locations or operating systems.
 
