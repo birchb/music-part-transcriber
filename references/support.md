@@ -4,7 +4,7 @@
 |---|---|
 | Earlier macOS music-part workflow, LilyPond 2.26.0 | Exercised locally; human musical acceptance separate |
 | This repository on macOS | See local test record in [TESTING.md](../TESTING.md) |
-| Windows unit/integration workflow | Configured, not executed on hosted Windows yet |
+| Windows unit/integration workflow | Passed hosted Windows/Python 3.12/LilyPond 2.26.0 checks; see TESTING.md |
 | Windows setup instructions with a conductor | Not tested |
 | MuseScore native output | Documented optional route; save/reopen/render procedure not tested by this draft |
 | Arbitrary LilyPond constructs | No general compatibility claim |
@@ -13,4 +13,4 @@ After a GitHub push, inspect the actual Actions results; configuration alone is 
 
 A Windows volunteer report should include Windows, Python, LilyPond and notation-app versions; doctor/smoke results; exact failing step, if any; and comparison of source PDF with imported notation. Share only music they are permitted to redistribute. Record reported acceptance as applying to that app/version and passage.
 
-Before public release: choose a license for new material; obtain green hosted Mac/Windows runs; test a representative user-provided PDF with permission; have a Windows volunteer follow setup; resolve unsupported musical constructs and document known differences. None of these tasks requires purchasing a Windows laptop.
+Before public release: choose a license for new material; retain green hosted Mac/Windows runs; test a representative user-provided PDF with permission; have a Windows volunteer follow setup; resolve unsupported musical constructs and document known differences. None of these tasks requires purchasing a Windows laptop.

@@ -20,3 +20,9 @@ Added INSTALL.md with local/GitHub source handling, payload copying, final-locat
 ## User onboarding revision — 2026-10-23
 
 README now includes setup/use prompts, the agent's responsibilities, dependency and permission expectations, and the absence of a LaTeX requirement. INSTALL.md detects dependencies first and offers agent-managed versus manual installation when no preference is already authorized. These are instructions, not a tested desktop installer; no application was installed for this revision.
+
+## Hosted Windows fixes and successful verification — 2026-10-23
+
+The initial Windows run failed because adding LilyPond's bin directory to GITHUB_PATH shadowed setup-python with bundled Python 3.14, which lacked this skill's dependencies. Removed that PATH mutation and retained the explicit LilyPond executable variable. The next run passed compilation/export but found that Windows ships musicxml2ly.py rather than a command or executable; the smoke test now invokes it with the paired bundled python.exe. Added a path-with-spaces regression test verifying that selection leaves PATH unchanged. Nine unit tests and the synthetic smoke test also passed locally.
+
+[Hosted run 40015734983](https://github.com/birchb/music-part-transcriber/actions/runs/40015734983), commit 6cbbafa, passed both Windows and Intel macOS jobs with Python 3.12 and LilyPond 2.26.0: dependency installation, nine unit tests, doctor, compilation, XML/event checks and round-trip compilation. This establishes hosted tool compatibility, not Windows PowerShell 5.1 usability, desktop MuseScore acceptance or musical proof of any user's part. The runner uses PowerShell 7. Node.js deprecation warnings remain non-fatal.
