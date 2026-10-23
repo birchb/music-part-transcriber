@@ -1,4 +1,4 @@
 interface:
-  display_name: "Music Part PDF to MusicXML"
-  short_description: "Transcribe music-part PDFs through LilyPond"
-  default_prompt: "Use $music-part-to-musicxml to transcribe this instrumental-part PDF into MusicXML and document the source and export checks."
+  display_name: "Music Part Transcriber"
+  short_description: "PDF parts to LilyPond, MusicXML, or MuseScore"
+  default_prompt: "Use $music-part-transcriber to transcribe this instrumental-part PDF, confirm my preferred output if unspecified, and document source and output checks."

@@ -35,6 +35,10 @@ $env:LY_TO_MUSICXML_LILYPOND_BIN = "C:\actual\path\to\bin\lilypond.exe"
 
 Replace the example path; no particular username or installation directory is assumed. For installed PATH-based LilyPond, the environment variable is optional. Paths containing spaces are supported.
 
+## Optional MuseScore output
+
+For `.mscz` output, install [MuseScore Studio](https://musescore.org/), then follow the native-save and reopen procedure in [outputs.md](outputs.md). MuseScore is unnecessary for LilyPond/MusicXML delivery alone. The Python converter command below produces MusicXML; native conversion is a separate application step.
+
 ## Process a PDF and convert a transcription
 
 Use your platform's environment Python in place of `python` below:

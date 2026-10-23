@@ -1,10 +1,14 @@
-# Music Part PDF → LilyPond → MusicXML
+# Music Part Transcriber
 
-**Draft for review.** A portable agent skill and companion tools for conductors who have instrumental parts as PDFs and need editable MusicXML. Existing PDFs may contain photographed/scanned pages or vector notation. The agent reads the music and writes compact LilyPond; a compiler-assisted adapter creates MusicXML.
+**Draft for review.** A portable agent skill and companion tools for conductors who have instrumental parts as PDFs and need editable LilyPond, MusicXML, or MuseScore files. Existing PDFs may contain photographed/scanned pages or vector notation. The agent reads the music and writes compact LilyPond; a compiler-assisted adapter creates MusicXML when needed, and optional MuseScore Studio imports it to produce native `.mscz` files.
 
 This is not a PDF-to-MusicXML recognition engine. Musical proofreading remains essential. Compact LilyPond reduces generated markup, but no total-token saving is established once reading and correction are included.
 
-Start with [setup](references/setup.md), then [SKILL.md](SKILL.md). The entire repository folder is the skill: install/copy it as `music-part-to-musicxml` in your agent's skills directory, or ask an agent to read SKILL.md at this location. It is intentionally not installed globally by this draft.
+Start with [setup](references/setup.md), then [SKILL.md](SKILL.md). The entire repository folder is the skill: install/copy it as `music-part-transcriber` in your agent's skills directory, or ask an agent to read SKILL.md at this location. It is intentionally not installed globally by this draft.
+
+## Choose a deliverable
+
+Ask for **LilyPond (.ly)**, **MusicXML (.musicxml)**, **MuseScore (.mscz)**, or **all three**. If you have not specified a format, the agent asks. Editable LilyPond remains the working source; LilyPond-only work skips the interchange conversion. MuseScore Studio is an optional dependency for native output. See [output routes and acceptance](references/outputs.md).
 
 ## Quick smoke test
 

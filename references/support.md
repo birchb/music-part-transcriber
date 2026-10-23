@@ -6,7 +6,7 @@
 | This repository on macOS | See local test record in [TESTING.md](../TESTING.md) |
 | Windows unit/integration workflow | Configured, not executed on hosted Windows yet |
 | Windows setup instructions with a conductor | Not tested |
-| Target notation applications | Not tested by this draft |
+| MuseScore native output | Documented optional route; save/reopen/render procedure not tested by this draft |
 | Arbitrary LilyPond constructs | No general compatibility claim |
 
 After a GitHub push, inspect the actual Actions results; configuration alone is not a pass. The CI matrix downloads the official 2.26.0 Intel Mac/Windows archives and tests Python 3.12. The installer is CI-only; it is not an installation wizard for conductors. First hosted runs may expose packaging or path issues. CI tests tools and musical invariants on a synthetic fixture; a volunteer still needs to try Windows setup and import into their notation application.
