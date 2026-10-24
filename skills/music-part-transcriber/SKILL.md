@@ -9,7 +9,11 @@ Produce source-faithful, editable musical data. Start with supplied PDFs, whethe
 
 ## Choose outputs
 
-Honor the requested format. If unspecified, ask once: “Which files would you like: LilyPond (.ly), MusicXML (.musicxml), MuseScore (.mscz), or all three?” Continue source inspection while awaiting the answer. Retain editable LilyPond and verification records in the work folder for every route. Read [outputs.md](references/outputs.md) for deliverables and completion criteria; read its MuseScore branch only when native output is requested.
+Honor the requested format. If unspecified, ask once with concise choices: LilyPond (.ly), MusicXML (.musicxml), MuseScore (.mscz), or all three. Recommend the format for the user’s stated notation program; when no program is known, recommend MusicXML for broad compatibility. Explain the recommendation briefly and continue source inspection while awaiting the answer. Retain editable LilyPond and verification records in the work folder for every route. Read [outputs.md](references/outputs.md) for deliverables and completion criteria; read its MuseScore branch only when native output is requested.
+
+## Necessary questions
+
+Handle routine paths, package commands and tool discovery yourself. Ask only for a choice or musical reading that cannot be established from the request and available evidence. Present concise options with a recommended answer and a brief reason. Preserve earlier answers and installation authorization. For an ambiguous musical symbol, recommend a reading only when the source supports it; otherwise recommend leaving that passage marked for review or obtaining a clearer source.
 
 ## Start with a representative passage
 
