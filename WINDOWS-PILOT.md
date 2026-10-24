@@ -14,7 +14,7 @@ git clone https://github.com/birchb/music-part-transcriber.git
 
 ## Give the Windows agent this prompt
 
-> Set up Music Part Transcriber from https://github.com/birchb/music-part-transcriber on this Windows computer. If private GitHub access is unavailable, tell me how to authenticate or let me supply an extracted ZIP. Read INSTALL.md and follow its instructions. Check for existing Python and LilyPond first; if either is missing, offer to install it for me or provide manual instructions. Prepare the skill's Python environment and run the doctor and synthetic smoke test. Use Windows paths and PowerShell commands. Do not assume anything installed on the developer's Mac exists here. Report the source commit, installed location, exact interpreter and script commands, test results and remaining blockers. Configure MuseScore only if I ask for native output.
+> Install Music Part Transcriber from https://github.com/birchb/music-part-transcriber so I can give you a PDF part and receive editable notation. Follow the repository’s INSTALL.md, install the skill for this agent, and set up the required software for this computer if it is missing. Reuse working installations and check that the tools run. If private GitHub access is unavailable, help me sign in through the normal GitHub process or use an extracted ZIP I provide. Ask only necessary questions, recommend an answer with a brief reason, and tell me when you are ready for my PDF or what still needs my action. Use Windows paths and PowerShell commands for this computer.
 
 When setup succeeds, supply a PDF and ask:
 

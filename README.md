@@ -6,25 +6,25 @@ This is not a PDF-to-MusicXML recognition engine. Musical proofreading remains e
 
 Private pilot repository: [birchb/music-part-transcriber](https://github.com/birchb/music-part-transcriber). Start the remote Windows test with [WINDOWS-PILOT.md](WINDOWS-PILOT.md).
 
-For agent installation and runnable tools, start with [INSTALL.md](INSTALL.md), then [SKILL.md](SKILL.md). See [setup](references/setup.md) for platform dependencies. The entire repository folder is the skill: install/copy it as `music-part-transcriber` in your agent's skills directory, or ask an agent to read SKILL.md at this location. It is intentionally not installed globally by this draft.
+For agent installation and runnable tools, start with [INSTALL.md](INSTALL.md), then [SKILL.md](skills/music-part-transcriber/SKILL.md). See [setup](skills/music-part-transcriber/references/setup.md) for platform dependencies. The installable skill is `skills/music-part-transcriber/`; it contains its instructions, scripts, dependencies and vendored converter. Repository development files stay outside that payload. Choose an agent and installation scope explicitly; installation is not performed by reading this page.
 
 ## Ask your agent
 
-For first-time setup, give an agent with local file and command access this prompt, replacing SOURCE with this folder or a real published repository URL:
+For first-time setup, copy this complete prompt into an agent with local file and command access:
 
-> Install Music Part Transcriber from SOURCE. Follow INSTALL.md, check for existing dependencies, and get its scripts running. If an application is missing, offer to install it for me or give me manual instructions. Run the readiness checks and report any remaining setup steps.
+> Install Music Part Transcriber from https://github.com/birchb/music-part-transcriber so I can give you a PDF part and receive editable notation. Follow the repository’s INSTALL.md, install the skill for this agent, and set up the required software for this computer if it is missing. Reuse working installations and check that the tools run. If private GitHub access is unavailable, help me sign in through the normal GitHub process or use an extracted ZIP I provide. Ask only necessary questions, recommend an answer with a brief reason, and tell me when you are ready for my PDF or what still needs my action.
 
 After setup, attach the PDF or provide its local path and ask:
 
-> Use $music-part-transcriber to transcribe this part into MuseScore format. Start with a representative passage, then complete and proof the requested part. Keep the LilyPond source and report any uncertain readings.
+> Use Music Part Transcriber to turn this PDF into editable notation. If I have not named a file format, ask me to choose and recommend one. Check a representative passage first, then complete and proof the requested part. Ask about unclear music when needed, recommend a reading only when the evidence supports it, and report any unresolved passages.
 
-Substitute MusicXML, LilyPond, all three, or specific pages/measures as needed. In hosts without `$skill-name` invocation, ask the agent to read the installed SKILL.md by path.
+You can also state your preference directly, such as “Make a MuseScore file from this PDF” or “Return MusicXML.” The agent should use the installed skill without requiring special command syntax. If the platform cannot discover skills, it should read the installed SKILL.md by path.
 
 The agent inspects the PDF, reads the notation, writes LilyPond, compiles and proofs it, then creates and checks your chosen outputs. It asks about ambiguous music and an unspecified output format. PDF-to-music transcription is not performed by the helper scripts alone.
 
 ## Software and permissions
 
-You need a local agent capable of viewing PDF pages and running commands, standard Python 3.12+, and LilyPond 2.26.0. MuseScore Studio is needed only for `.mscz` output. The agent can install the Python libraries in an isolated environment and offer to install missing applications; you can choose manual installation instead. Existing working installations are reused. A chat with no local tools cannot run this workflow by itself.
+You need a local agent capable of viewing PDF pages and running commands, standard Python 3.12+, and LilyPond 2.26.0. MuseScore Studio is needed only for `.mscz` output. The setup prompt asks the agent to prepare the required software, including isolated Python libraries and missing applications. You can choose manual installation instead. Host permissions and operating-system prompts still apply. Existing working installations are reused. A chat with no local tools cannot run this workflow by itself.
 
 **No LaTeX installation is required.** No MacTeX, BasicTeX, MiKTeX or TeX Live is needed for this workflow. Official LilyPond binaries compile `.ly` files directly into PDFs; see the [LilyPond command-line setup](https://lilypond.org/doc/v2.26/Documentation/learning/command-line-setup). This workflow uses neither `lilypond-book` nor a LaTeX document build. No Ollama setup or API key is required by these scripts.
 
@@ -32,23 +32,23 @@ Your agent may need your host's approval to download software/packages, write to
 
 ## Choose a deliverable
 
-Ask for **LilyPond (.ly)**, **MusicXML (.musicxml)**, **MuseScore (.mscz)**, or **all three**. If you have not specified a format, the agent asks. Editable LilyPond remains the working source; LilyPond-only work skips the interchange conversion. MuseScore Studio is an optional dependency for native output. See [output routes and acceptance](references/outputs.md).
+Ask for **LilyPond (.ly)**, **MusicXML (.musicxml)**, **MuseScore (.mscz)**, or **all three**. If you have not specified a format, the agent asks with a recommendation: the format for your stated notation program, or MusicXML for broad compatibility when no program is known. Editable LilyPond remains the working source; LilyPond-only work skips the interchange conversion. MuseScore Studio is an optional dependency for native output. See [output routes and acceptance](skills/music-part-transcriber/references/outputs.md).
 
 ## Quick smoke test
 
 After installing Python dependencies and LilyPond 2.26.0:
 
 ```sh
-python scripts/doctor.py
-python scripts/smoke_test.py
+python skills/music-part-transcriber/scripts/doctor.py
+python skills/music-part-transcriber/scripts/smoke_test.py
 ```
 
-Use `python scripts/convert.py input.ly -o output.musicxml`. Commands use the selected Python environment on both platforms; see setup for macOS and PowerShell examples.
+Use `python skills/music-part-transcriber/scripts/convert.py input.ly -o output.musicxml`. Commands use the selected Python environment on both platforms; see setup for macOS and PowerShell examples.
 
 ## Sharing and development
 
 The bundled example is newly authored synthetic test notation, not publisher music. Run the smoke test to generate its PDF and MusicXML. Publisher PDFs, Nagao transcriptions, personal paths, virtual environments, and generated working artifacts are excluded.
 
-GitHub Actions is configured for macOS and Windows unit tests and a LilyPond 2.26.0 integration smoke test. Hosted test results must be checked in the repository’s Actions tab; configuration alone is not a pass. Windows installation usability and notation-application acceptance still require a volunteer's test. See [support status](references/support.md).
+GitHub Actions is configured for macOS and Windows unit tests and a LilyPond 2.26.0 integration smoke test. Hosted test results must be checked in the repository’s Actions tab; configuration alone is not a pass. Windows installation usability and notation-application acceptance still require a volunteer's test. See [support status](skills/music-part-transcriber/references/support.md).
 
-The adapter derives from MIT-licensed ly-to-musicxml 0.1.1, with attribution retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). python-ly is installed separately under its own GPL license. The draft's new material has no public distribution license selected yet; choose one before public release. Creating this local draft does not publish it.
+The adapter derives from MIT-licensed ly-to-musicxml 0.1.1, with attribution retained in [THIRD_PARTY_NOTICES.md](skills/music-part-transcriber/THIRD_PARTY_NOTICES.md). python-ly is installed separately under its own GPL license. The draft's new material has no public distribution license selected yet; choose one before public release. Creating this local draft does not publish it.

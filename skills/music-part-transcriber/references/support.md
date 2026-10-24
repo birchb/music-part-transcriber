@@ -3,7 +3,7 @@
 | Area | Status |
 |---|---|
 | Earlier macOS music-part workflow, LilyPond 2.26.0 | Exercised locally; human musical acceptance separate |
-| This repository on macOS | See local test record in [TESTING.md](../TESTING.md) |
+| This repository on macOS | See local test record in [TESTING.md](https://github.com/birchb/music-part-transcriber/blob/main/TESTING.md) |
 | Windows unit/integration workflow | Passed hosted Windows/Python 3.12/LilyPond 2.26.0 checks; see TESTING.md |
 | Windows setup instructions with a conductor | Not tested |
 | MuseScore native output | Documented optional route; save/reopen/render procedure not tested by this draft |

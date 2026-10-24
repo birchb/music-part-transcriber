@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import os, sys, unittest
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]/'skills/music-part-transcriber'
 sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'vendor')]
 from verify_xml import verify
 from smoke_test import importer_command
