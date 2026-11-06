@@ -9,7 +9,7 @@ Produce source-faithful, editable musical data. Start with supplied PDFs, whethe
 
 ## Choose outputs
 
-Honor the requested format. If unspecified, ask once with concise choices: LilyPond (.ly), MusicXML (.musicxml), MuseScore (.mscz), or all three. Recommend the format for the user’s stated notation program; when no program is known, recommend MusicXML for broad compatibility. Explain the recommendation briefly and continue source inspection while awaiting the answer. Retain editable LilyPond and verification records in the work folder for every route. Read [outputs.md](references/outputs.md) for deliverables and completion criteria; read its MuseScore branch only when native output is requested.
+Honor explicit requested formats and exclusions. At installation or first use, load or obtain the saved MuseScore preference: always include, ask each time, or only when requested (recommended). Read [preferences.md](references/preferences.md) to resolve job/project/user overrides and save an answered default outside the installed skill. Default an unspecified base output to MusicXML and state that assumption; the preference determines whether to add `.mscz`. Retain editable LilyPond and verification records. Read [outputs.md](references/outputs.md) for completion criteria; use its MuseScore branch whenever native output is selected.
 
 ## Necessary questions
 

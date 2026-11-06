@@ -1,5 +1,7 @@
 # Source workflow
 
+Before transcription, resolve the selected files and saved MuseScore policy using [preferences.md](preferences.md). Record the choice in the checkpoint.
+
 1. Preserve the supplied PDF. Inventory pages and printed measure starts. A source might be a scan inside a PDF even though no scanning occurs during this task. `prepare_pdf.py` records raster-image, text and drawing evidence per page; it flags a dominant raster page as likely image-based, not as proof that all other PDFs are vector music.
 2. Render only the needed pages at readable scale, enlarge difficult systems, and retain original coordinates/page numbers. Vector rendering stays sharp at higher scale; raster resampling adds no original detail. Use direct embedded images if that better preserves the source. Keep any cleanup on copies and compare before/after tiny dots, accidentals and beams. Deskew fixes rotation; dewarping changes curvature. Neither reconstructs musical semantics.
 3. Record instrument, written key, sounding transposition, meter changes, first/last printed measure, multi-measure rest expansion, repeats and endings. Use original printed numbering in the ledger even when the software numbers measures differently.

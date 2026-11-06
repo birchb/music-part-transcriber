@@ -1,6 +1,6 @@
 # Output routes
 
-The deliverable choice changes the export route, not the musical proofreading standard. Confirm unspecified preferences once with a recommended answer: the user’s stated notation program’s format, or MusicXML for broad compatibility if no program is known. Use an explicit requested format without another question. Keep original PDFs and editable LilyPond, logs and checkpoints in the work folder. Preserve user edits in existing native files; regeneration creates a separate candidate rather than overwriting them.
+Use the saved optional MuseScore preference and explicit overrides in [preferences.md](preferences.md) before selecting this route. Ask for an unset default during installation or first use. Base format and extra native output are separate: MusicXML is the stated fallback base, and `always`, `ask`, or `on-demand` controls adding `.mscz`. Explicit job instructions take precedence. Keep original PDFs and editable LilyPond, logs and checkpoints in the work folder. Preserve native edits by generating separate candidates.
 
 | Choice | Route | Deliverables | Completion evidence |
 |---|---|---|---|

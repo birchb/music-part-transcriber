@@ -1,4 +1,4 @@
 interface:
   display_name: "Music Part Transcriber"
   short_description: "PDF parts to LilyPond, MusicXML, or MuseScore"
-  default_prompt: "Use $music-part-transcriber to transcribe this instrumental-part PDF, confirm my preferred output if unspecified, and document source and output checks."
+  default_prompt: "Use $music-part-transcriber to transcribe this instrumental-part PDF, apply my saved MuseScore preference or ask me to choose one if unset, and document source and output checks."

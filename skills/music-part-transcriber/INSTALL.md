@@ -53,6 +53,10 @@ shutil.copytree(source, destination, ignore=shutil.ignore_patterns(
 print(destination.resolve())
 ```
 
+## Set the output preference
+
+Read [preferences.md](references/preferences.md) and run `scripts/preferences.py` with the selected Python interpreter. If no user choice is saved, offer **Always include MuseScore**, **Ask each time**, or **Only when requested (recommended)** and save the answered choice outside the skill folder. If setup skips the question, leave it unset and ask at first use. Preserve existing preferences during updates. MuseScore setup is optional and separate from this choice; install only when selected and authorized.
+
 ## Dependency choices before installation
 
 The copyable setup prompt authorizes preparation of required software. Carry out that setup within the agent host’s permissions; ask about manual installation only when the user has not already chosen automatic setup or a consequential unresolved choice remains. Keep questions concise, include a recommended answer and reason, and avoid asking conductors to choose package managers or technical paths that the agent can resolve.

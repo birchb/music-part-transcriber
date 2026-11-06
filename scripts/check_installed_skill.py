@@ -15,11 +15,18 @@ def check(folder, cwd):
     required = ['SKILL.md', 'INSTALL.md', 'requirements.txt', 'agents/openai.yaml',
                 'scripts/doctor.py', 'scripts/smoke_test.py', 'scripts/convert.py',
                 'scripts/verify_xml.py', 'scripts/prepare_pdf.py',
+                'scripts/preferences.py', 'references/preferences.md',
                 'vendor/ly_to_musicxml/__init__.py', 'examples/fixture.ly',
                 'references/setup.md', 'THIRD_PARTY_NOTICES.md']
     missing = [name for name in required if not (folder / name).is_file()]
     if missing:
         raise RuntimeError(f'Incomplete installed payload: {missing}')
+    preference_file = cwd / 'isolated preferences.json'
+    subprocess.run([sys.executable, str(folder / 'scripts/preferences.py'),
+                    '--file', str(preference_file), '--set', 'ask'],
+                   cwd=cwd, check=True, capture_output=True, text=True)
+    if json.loads(preference_file.read_text())['musescore_policy'] != 'ask':
+        raise RuntimeError('Installed preference helper did not preserve the selected policy')
     result = subprocess.run([sys.executable, str(folder / 'scripts/doctor.py')],
                             cwd=cwd, check=True, capture_output=True, text=True)
     print(result.stdout, end='', flush=True)
