@@ -10,4 +10,10 @@ Before transcription, resolve the selected files and saved MuseScore policy usin
 6. Compare every requested system visually after initial entry. Check key signatures and bar-scoped accidentals separately from pitch steps; check low ledger notes and upper register separately from rhythmic grouping. Preserve distinctions between grace, tuplets, slurs, ties and ordinary notes.
 7. Apply corrections in source, compile and regenerate the selected outputs, then read verification.md. Store the exact command, versions, warnings and final source/output hashes with the deliverable.
 
+## Printable individual parts
+
+Use multi-measure rests for consecutive full-bar rests when the source or user calls for them, respecting meter changes, rehearsal marks, cues, and other directions. When matching a supplied part is requested, align its system and page breaks where practical; inspect page turns. Compare each rendered rest count and its next entry with the source.
+
+In LilyPond, encode each same-meter run as a single full-span rest (for example, `R1*3` for three 4/4 bars or `R8*15` for three 5/8 bars) and set `\compressEmptyMeasures`; consecutive separate `R1` events alone remain separate. For modern horizontal bars, apply `\override MultiMeasureRest.expand-limit = #1` in the owning voice. Inspect the rendered output rather than inferring compression from compilation. The current MusicXML adapter may not export `MultiMeasureRestMusic`; preserve an expanded conversion source or fix and verify the conversion path instead of losing rests.
+
 A minimal checkpoint contains: source paths and page/measure mapping; source chunks and output paths; completed transcription versus completed proof; unresolved readings; converter/tool versions and warnings; exact next action. Keep paths in project-generated records, not in the reusable skill.

@@ -23,7 +23,7 @@ Choose a short passage containing the source's hardest notation. Transcribe dire
 
 ## Transcribe and proof
 
-Use explicit octaves (`\fixed c'` is convenient), explicit bar checks at system boundaries, and source-page chunks for longer parts. Encode written saxophone/clarinet/etc. notes with their sounding transposition; distinguish transposition from an ottava sign. Read [verification.md](references/verification.md) when proofreading or diagnosing disagreements.
+Use explicit octaves (`\fixed c'` is convenient), explicit bar checks at system boundaries, and source-page chunks for longer parts. For printable individual parts, follow the multi-measure-rest and layout checks in [workflow.md](references/workflow.md). Encode written saxophone/clarinet/etc. notes with their sounding transposition; distinguish transposition from an ottava sign. Read [verification.md](references/verification.md) when proofreading or diagnosing disagreements.
 
 For every requested measure, compare pitches and octaves, key and accidental scope, durations/rests, tuplets, grace notes, ties versus slurs, articulations, dynamics and navigation against the original. A bar that compiles can contain the wrong rhythm. Separate initial transcription from the source-proof pass. Use local staff lines when scans curve; machine notehead labels and text-oriented dewarping are fallible aids.
 
